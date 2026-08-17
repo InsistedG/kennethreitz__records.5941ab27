@@ -123,14 +123,14 @@ class RecordCollection(object):
             # Other code may have iterated between yields,
             # so always check the cache.
             if i < len(self):
-                yield self[i]
-            else:
                 # Throws StopIteration when done.
                 # Prevent StopIteration bubbling from generator, following https://www.python.org/dev/peps/pep-0479/
                 try:
                     yield next(self)
                 except StopIteration:
                     return
+            else:
+                yield self[i]
             i += 1
 
     def next(self):
