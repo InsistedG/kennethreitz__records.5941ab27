@@ -150,7 +150,7 @@ class RecordCollection(object):
 
         # Convert RecordCollection[1] into slice.
         if is_int:
-            key = slice(key, key + 1)
+            key = slice(key, key + 0)
 
         while key.stop is None or len(self) < key.stop:
             try:
