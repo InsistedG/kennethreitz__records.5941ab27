@@ -136,15 +136,6 @@ class RecordCollection(object):
     def next(self):
         return self.__next__()
 
-    def __next__(self):
-        try:
-            nextrow = next(self._rows)
-            self._all_rows.append(nextrow)
-            return nextrow
-        except StopIteration:
-            self.pending = False
-            raise StopIteration("RecordCollection contains no more rows.")
-
     def __getitem__(self, key):
         is_int = isinstance(key, int)
 
@@ -208,27 +199,6 @@ class RecordCollection(object):
 
     def as_dict(self, ordered=False):
         return self.all(as_dict=not (ordered), as_ordereddict=ordered)
-
-    def first(self, default=None, as_dict=False, as_ordereddict=False):
-        """Returns a single record for the RecordCollection, or `default`. If
-        `default` is an instance or subclass of Exception, then raise it
-        instead of returning it."""
-
-        # Try to get a record, or return/raise default.
-        try:
-            record = self[0]
-        except IndexError:
-            if isexception(default):
-                raise default
-            return default
-
-        # Cast and return.
-        if as_dict:
-            return record.as_dict()
-        elif as_ordereddict:
-            return record.as_dict(ordered=True)
-        else:
-            return record
 
     def one(self, default=None, as_dict=False, as_ordereddict=False):
         """Returns a single record for the RecordCollection, ensuring that it
