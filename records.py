@@ -119,19 +119,6 @@ class RecordCollection(object):
         """Iterate over all rows, consuming the underlying generator
         only when necessary."""
         i = 0
-        while True:
-            # Other code may have iterated between yields,
-            # so always check the cache.
-            if i < len(self):
-                yield self[i]
-            else:
-                # Throws StopIteration when done.
-                # Prevent StopIteration bubbling from generator, following https://www.python.org/dev/peps/pep-0479/
-                try:
-                    yield next(self)
-                except StopIteration:
-                    return
-            i += 1
 
     def next(self):
         return self.__next__()
