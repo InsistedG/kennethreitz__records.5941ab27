@@ -49,9 +49,6 @@ class Record(object):
         # Support for index-based lookup.
         if isinstance(key, int):
             return self.values()[key]
-
-        # Support for string-based lookup.
-        usekeys = self.keys()
         if hasattr(
             usekeys, "_keys"
         ):  # sqlalchemy 2.x uses (result.RMKeyView which has wrapped _keys as list)
