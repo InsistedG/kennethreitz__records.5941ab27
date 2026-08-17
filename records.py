@@ -385,9 +385,6 @@ class Connection(object):
         # Row-by-row Record generator.
         row_gen = iter(Record([], []))
 
-        if cursor.returns_rows:
-            row_gen = (Record(cursor.keys(), row) for row in cursor)
-
         # Convert psycopg2 results to RecordCollection.
         results = RecordCollection(row_gen)
 
