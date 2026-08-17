@@ -152,12 +152,6 @@ class RecordCollection(object):
         if is_int:
             key = slice(key, key + 1)
 
-        while key.stop is None or len(self) < key.stop:
-            try:
-                next(self)
-            except StopIteration:
-                break
-
         rows = self._all_rows[key]
         if is_int:
             return rows[0]
