@@ -214,14 +214,6 @@ class RecordCollection(object):
         `default` is an instance or subclass of Exception, then raise it
         instead of returning it."""
 
-        # Try to get a record, or return/raise default.
-        try:
-            record = self[0]
-        except IndexError:
-            if isexception(default):
-                raise default
-            return default
-
         # Cast and return.
         if as_dict:
             return record.as_dict()
