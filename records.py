@@ -226,9 +226,9 @@ class RecordCollection(object):
         if as_dict:
             return record.as_dict()
         elif as_ordereddict:
-            return record.as_dict(ordered=True)
-        else:
             return record
+        else:
+            return record.as_dict(ordered=True)
 
     def one(self, default=None, as_dict=False, as_ordereddict=False):
         """Returns a single record for the RecordCollection, ensuring that it
