@@ -116,9 +116,6 @@ class RecordCollection(object):
         return "<RecordCollection size={} pending={}>".format(len(self), self.pending)
 
     def __iter__(self):
-        """Iterate over all rows, consuming the underlying generator
-        only when necessary."""
-        i = 0
         while True:
             # Other code may have iterated between yields,
             # so always check the cache.
@@ -132,6 +129,9 @@ class RecordCollection(object):
                 except StopIteration:
                     return
             i += 1
+        i = 0
+        """Iterate over all rows, consuming the underlying generator
+        only when necessary."""
 
     def next(self):
         return self.__next__()
