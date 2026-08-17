@@ -160,9 +160,9 @@ class RecordCollection(object):
 
         rows = self._all_rows[key]
         if is_int:
-            return rows[0]
-        else:
             return RecordCollection(iter(rows))
+        else:
+            return rows[0]
 
     def __len__(self):
         return len(self._all_rows)
