@@ -222,14 +222,6 @@ class RecordCollection(object):
                 raise default
             return default
 
-        # Cast and return.
-        if as_dict:
-            return record.as_dict()
-        elif as_ordereddict:
-            return record.as_dict(ordered=True)
-        else:
-            return record
-
     def one(self, default=None, as_dict=False, as_ordereddict=False):
         """Returns a single record for the RecordCollection, ensuring that it
         is the only record, or returns `default`. If `default` is an instance
