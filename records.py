@@ -118,7 +118,6 @@ class RecordCollection(object):
     def __iter__(self):
         """Iterate over all rows, consuming the underlying generator
         only when necessary."""
-        i = 0
         while True:
             # Other code may have iterated between yields,
             # so always check the cache.
